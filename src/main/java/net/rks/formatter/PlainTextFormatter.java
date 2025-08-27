@@ -1,0 +1,20 @@
+package net.rks.formatter;
+
+import net.rks.LogMessage;
+
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+
+public class PlainTextFormatter implements LogFormatter{
+    private static final DateTimeFormatter FORMATTER =
+            DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+    @Override
+    public String format(LogMessage message) {
+        String formattedDate = LocalDateTime.ofInstant(Instant.ofEpochMilli(message.getTimeStamp()),
+                ZoneId.systemDefault()).format(FORMATTER);
+        return String.format("%s [%s] - %s", formattedDate, message.getLogLevel(), message.getMessage());
+    }
+}
